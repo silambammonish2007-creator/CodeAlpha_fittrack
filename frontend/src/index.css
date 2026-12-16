@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #f4f3ee;
+    color: #151821;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(21, 24, 33, 0.18);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(21, 24, 33, 0.35);
+  }
+}
+
+@layer components {
+  .bento-card {
+    @apply rounded-2xl border border-[#e4e2da] bg-white shadow-[0_2px_10px_rgba(21,24,33,0.03)] transition-all duration-200;
+  }
+
+  .bento-card-interactive {
+    @apply bento-card hover:border-[#d2cfc3] hover:shadow-[0_6px_20px_rgba(21,24,33,0.06)];
+  }
+
+  .bento-subcard {
+    @apply rounded-xl border border-[#eceae2] bg-[#faf9f5];
+  }
+
+  .metric-num {
+    @apply font-mono tabular-nums tracking-tight;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-[#dcd9cf] bg-white px-3.5 py-2.5 text-sm text-[#151821] placeholder-stone-400 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-orange-500/25 transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#dcd9cf] bg-white px-4 py-2.5 text-sm font-semibold text-[#2d313d] transition hover:bg-[#f4f3ee] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .pill-tab {
+    @apply rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150;
+  }
+}

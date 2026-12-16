@@ -1,0 +1,421 @@
+import { useState } from 'react';
+import { CheckCircle2, Clock, Flame, Footprints, PlusCircle, RotateCcw } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useFitness } from '../context/FitnessContext';
+import { getCategoryMeta } from '../utils/categoryMeta';
+import { EXERCISE_CATEGORIES, getLocalDateString } from '../utils/fitnessUtils';
+
+function createInitialForm() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  return {
+    activityName: '',
+    category: 'Walking',
+    activityDate: getLocalDateString(now),
+    startTime: `${hh}:${mm}`,
+    duration: '',
+    caloriesBurned: '',
+    steps: '',
+    distance: '',
+    notes: '',
+  };
+}
+
+export default function AddActivityPage() {
+  const { addActivity } = useFitness();
+  const navigate = useNavigate();
+
+  const [form, setForm] = useState(createInitialForm);
+  const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: '' }));
+    setSuccessMsg('');
+    setSubmitError('');
+  };
+
+  const validate = () => {
+    const next = {};
+    if (!form.activityName.trim()) next.activityName = 'Please enter an activity name.';
+    if (!EXERCISE_CATEGORIES.includes(form.category)) next.category = 'Choose a valid category.';
+    if (!form.activityDate) next.activityDate = 'Please select a date.';
+    if (!form.startTime) next.startTime = 'Please select a start time.';
+
+    const durationNum = Number(form.duration);
+    if (form.duration === '' || !Number.isFinite(durationNum) || durationNum <= 0 || durationNum > 1440) {
+      next.duration = 'Duration must be between 1 and 1,440 minutes.';
+    }
+
+    const caloriesNum = Number(form.caloriesBurned);
+    if (form.caloriesBurned === '' || !Number.isFinite(caloriesNum) || caloriesNum < 0 || caloriesNum > 10000) {
+      next.caloriesBurned = 'Calories burned must be between 0 and 10,000 kcal.';
+    }
+
+    if (form.steps !== '') {
+      const stepsNum = Number(form.steps);
+      if (!Number.isFinite(stepsNum) || stepsNum < 0 || stepsNum > 200000) {
+        next.steps = 'Steps must be between 0 and 200,000.';
+      }
+    }
+
+    if (form.distance !== '') {
+      const distNum = Number(form.distance);
+      if (!Number.isFinite(distNum) || distNum < 0 || distNum > 500) {
+        next.distance = 'Distance must be between 0 and 500 km.';
+      }
+    }
+
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (submitting) return;
+    if (!validate()) return;
+
+    setSubmitting(true);
+    setSubmitError('');
+    setSuccessMsg('');
+
+    try {
+      await addActivity({
+        activityName: form.activityName.trim(),
+        category: form.category,
+        activityDate: form.activityDate,
+        startTime: form.startTime,
+        duration: Number(form.duration),
+        caloriesBurned: Number(form.caloriesBurned),
+        steps: form.steps !== '' ? Number(form.steps) : 0,
+        distance: form.distance !== '' ? Number(form.distance) : 0,
+        notes: form.notes.trim(),
+      });
+      setSuccessMsg('Activity saved! Your dashboard and analytics have been updated.');
+      setForm(createInitialForm());
+    } catch (err) {
+      setSubmitError(err.message || 'Unable to save activity. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleReset = () => {
+    setForm(createInitialForm());
+    setErrors({});
+    setSubmitError('');
+    setSuccessMsg('');
+  };
+
+  const selectedMeta = getCategoryMeta(form.category);
+  const SelectedIcon = selectedMeta.icon;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#151821]">
+            Log New Activity
+          </h1>
+          <p className="text-sm text-stone-500">
+            Select a category, enter session metrics, and save directly to your fitness timeline.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => navigate('/dashboard')}
+          className="btn-secondary text-xs self-start"
+        >
+          Back to Dashboard
+        </button>
+      </div>
+
+      {successMsg && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-800">
+          <div className="flex items-center gap-2.5">
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-600" />
+            <span>{successMsg}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate('/dashboard')}
+            className="text-xs font-bold underline hover:no-underline"
+          >
+            View Dashboard →
+          </button>
+        </div>
+      )}
+
+      {submitError && (
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          {submitError}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <form onSubmit={handleSubmit} noValidate className="bento-card p-6 lg:col-span-2 space-y-5">
+          <div>
+            <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-stone-500">
+              1. Choose Exercise Category *
+            </label>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {EXERCISE_CATEGORIES.map((cat) => {
+                const meta = getCategoryMeta(cat);
+                const Icon = meta.icon;
+                const active = form.category === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setForm((p) => ({ ...p, category: cat }))}
+                    className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${
+                      active
+                        ? 'border-orange-500 bg-orange-50 text-orange-700 shadow-sm'
+                        : 'border-[#e4e2da] bg-[#faf9f5] text-stone-600 hover:bg-[#f0eee6]'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{cat}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {errors.category && <p className="mt-1 text-xs text-red-600">{errors.category}</p>}
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label htmlFor="activityName" className="mb-1.5 block text-xs font-semibold text-stone-700">
+                Activity Name *
+              </label>
+              <input
+                id="activityName"
+                name="activityName"
+                type="text"
+                placeholder="e.g., Morning 5K Run, Push Day Strength"
+                value={form.activityName}
+                onChange={handleChange}
+                className="input-field"
+                required
+              />
+              {errors.activityName && (
+                <p className="mt-1 text-xs text-red-600">{errors.activityName}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="activityDate" className="mb-1.5 block text-xs font-semibold text-stone-700">
+                Date *
+              </label>
+              <input
+                id="activityDate"
+                name="activityDate"
+                type="date"
+                value={form.activityDate}
+                onChange={handleChange}
+                className="input-field"
+                required
+              />
+              {errors.activityDate && (
+                <p className="mt-1 text-xs text-red-600">{errors.activityDate}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="startTime" className="mb-1.5 block text-xs font-semibold text-stone-700">
+                Start Time *
+              </label>
+              <input
+                id="startTime"
+                name="startTime"
+                type="time"
+                value={form.startTime}
+                onChange={handleChange}
+                className="input-field"
+                required
+              />
+              {errors.startTime && (
+                <p className="mt-1 text-xs text-red-600">{errors.startTime}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="duration" className="mb-1.5 block text-xs font-semibold text-stone-700">
+                Duration (minutes) *
+              </label>
+              <input
+                id="duration"
+                name="duration"
+                type="number"
+                min="1"
+                max="1440"
+                placeholder="45"
+                value={form.duration}
+                onChange={handleChange}
+                className="input-field metric-num"
+                required
+              />
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {[15, 30, 45, 60, 90].map((mins) => (
+                  <button
+                    key={mins}
+                    type="button"
+                    onClick={() => {
+                      setForm((p) => ({ ...p, duration: String(mins) }));
+                      setErrors((e) => ({ ...e, duration: '' }));
+                    }}
+                    className="rounded-lg border border-[#dcd9cf] bg-[#faf9f5] px-2 py-0.5 text-[11px] font-semibold text-stone-600 hover:bg-[#f0eee6]"
+                  >
+                    {mins}m
+                  </button>
+                ))}
+              </div>
+              {errors.duration && <p className="mt-1 text-xs text-red-600">{errors.duration}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="caloriesBurned" className="mb-1.5 block text-xs font-semibold text-stone-700">
+                Calories Burned (kcal) *
+              </label>
+              <input
+                id="caloriesBurned"
+                name="caloriesBurned"
+                type="number"
+                min="0"
+                max="10000"
+                placeholder="320"
+                value={form.caloriesBurned}
+                onChange={handleChange}
+                className="input-field metric-num"
+                required
+              />
+              {errors.caloriesBurned && (
+                <p className="mt-1 text-xs text-red-600">{errors.caloriesBurned}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="steps" className="mb-1.5 block text-xs font-semibold text-stone-700">
+                Steps <span className="text-stone-400 font-normal">(optional)</span>
+              </label>
+              <input
+                id="steps"
+                name="steps"
+                type="number"
+                min="0"
+                placeholder="e.g., 6500"
+                value={form.steps}
+                onChange={handleChange}
+                className="input-field metric-num"
+              />
+              {errors.steps && <p className="mt-1 text-xs text-red-600">{errors.steps}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="distance" className="mb-1.5 block text-xs font-semibold text-stone-700">
+                Distance in km <span className="text-stone-400 font-normal">(optional)</span>
+              </label>
+              <input
+                id="distance"
+                name="distance"
+                type="number"
+                step="0.01"
+                min="0"
+                placeholder="e.g., 4.8"
+                value={form.distance}
+                onChange={handleChange}
+                className="input-field metric-num"
+              />
+              {errors.distance && <p className="mt-1 text-xs text-red-600">{errors.distance}</p>}
+            </div>
+
+            <div className="sm:col-span-2">
+              <label htmlFor="notes" className="mb-1.5 block text-xs font-semibold text-stone-700">
+                Notes <span className="text-stone-400 font-normal">(optional)</span>
+              </label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="3"
+                placeholder="How did the session feel? Any milestones or notes?"
+                value={form.notes}
+                onChange={handleChange}
+                className="input-field"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#eceae2] pt-4">
+            <button type="button" onClick={handleReset} className="btn-secondary">
+              <RotateCcw className="h-4 w-4" />
+              Reset
+            </button>
+            <button type="submit" disabled={submitting} className="btn-primary">
+              <PlusCircle className="h-4 w-4" />
+              {submitting ? 'Saving...' : 'Save Activity'}
+            </button>
+          </div>
+        </form>
+
+        {/* Live Session Preview */}
+        <div className="bento-card p-6 h-fit space-y-5">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
+              Live Session Preview
+            </p>
+            <h2 className="mt-1 text-sm font-bold text-[#151821]">
+              How it appears in your feed
+            </h2>
+          </div>
+
+          <div className="bento-subcard p-4 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${selectedMeta.iconBgClass}`}>
+                <SelectedIcon className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-[#151821]">
+                  {form.activityName.trim() || 'Untitled Activity'}
+                </p>
+                <span className={`mt-1 inline-flex rounded-md border px-2 py-0.5 text-[10px] font-semibold ${selectedMeta.badgeClass}`}>
+                  {form.category}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="rounded-lg border border-[#e4e2da] bg-white p-2">
+                <Clock className="mx-auto h-3.5 w-3.5 text-indigo-600" />
+                <p className="metric-num mt-1 text-xs font-bold text-[#151821]">
+                  {form.duration || '0'}m
+                </p>
+              </div>
+              <div className="rounded-lg border border-[#e4e2da] bg-white p-2">
+                <Flame className="mx-auto h-3.5 w-3.5 text-orange-500" />
+                <p className="metric-num mt-1 text-xs font-bold text-[#151821]">
+                  {form.caloriesBurned || '0'}
+                </p>
+              </div>
+              <div className="rounded-lg border border-[#e4e2da] bg-white p-2">
+                <Footprints className="mx-auto h-3.5 w-3.5 text-teal-600" />
+                <p className="metric-num mt-1 text-xs font-bold text-[#151821]">
+                  {form.steps ? Number(form.steps).toLocaleString() : '—'}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between text-[11px] text-stone-500">
+              <span>{form.activityDate}</span>
+              <span>{form.startTime}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

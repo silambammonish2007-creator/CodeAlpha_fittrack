@@ -1,0 +1,57 @@
+export default function CircularProgress({
+  value = 0,
+  max = 100,
+  size = 152,
+  strokeWidth = 11,
+  color = '#0d9488',
+  label,
+  sublabel,
+}) {
+  const safeMax = max > 0 ? max : 1;
+  const pct = Math.min(100, Math.round((value / safeMax) * 100));
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (pct / 100) * circumference;
+
+  return (
+    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90 transform">
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="transparent"
+          stroke="#eceae2"
+          strokeWidth={strokeWidth}
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="transparent"
+          stroke={color}
+          strokeWidth={strokeWidth}
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          strokeLinecap="round"
+          className="transition-all duration-500 ease-out"
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
+        <span className="metric-num text-2xl font-bold text-[#151821]">
+          {pct}%
+        </span>
+        {label && (
+          <span className="mt-0.5 text-[11px] font-semibold text-stone-600">
+            {label}
+          </span>
+        )}
+        {sublabel && (
+          <span className="text-[10px] text-stone-400 truncate max-w-full">
+            {sublabel}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}

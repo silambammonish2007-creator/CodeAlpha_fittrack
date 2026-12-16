@@ -1,0 +1,295 @@
+import { useMemo, useState } from 'react';
+import { CheckCircle2, Footprints, Info } from 'lucide-react';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import CircularProgress from '../components/CircularProgress';
+import { useAuth } from '../context/AuthContext';
+import { useFitness } from '../context/FitnessContext';
+import {
+  aggregateWeeklyMetrics,
+  getLocalDateString,
+  summarizeActivitiesForDate,
+} from '../utils/fitnessUtils';
+
+export default function StepsTrackerPage() {
+  const { user } = useAuth();
+  const { activities, dashboardActivities, isShowingDemo, saveDailySteps } = useFitness();
+
+  const [selectedDate, setSelectedDate] = useState(getLocalDateString());
+  const [stepInput, setStepInput] = useState('');
+  const [entryMode, setEntryMode] = useState('add');
+  const [saving, setSaving] = useState(false);
+  const [feedback, setFeedback] = useState('');
+  const [error, setError] = useState('');
+
+  const stepGoal = Number(user?.stepGoal || 10000);
+
+  const selectedDaySummary = useMemo(
+    () => summarizeActivitiesForDate(dashboardActivities, selectedDate),
+    [dashboardActivities, selectedDate]
+  );
+
+  const currentSteps = selectedDaySummary.steps;
+  const remainingSteps = Math.max(0, stepGoal - currentSteps);
+  const pctCompleted = Math.min(100, Math.round((currentSteps / stepGoal) * 100));
+
+  const paceStatus =
+    pctCompleted >= 100
+      ? 'Goal Reached'
+      : pctCompleted >= 50
+      ? 'Strong Pace'
+      : 'Getting Started';
+
+  const weeklySteps = useMemo(
+    () => aggregateWeeklyMetrics(dashboardActivities),
+    [dashboardActivities]
+  );
+
+  const dailyStepHistory = useMemo(() => {
+    const grouped = new Map();
+    activities.forEach((act) => {
+      if (!act.steps) return;
+      grouped.set(act.activityDate, (grouped.get(act.activityDate) || 0) + Number(act.steps));
+    });
+    return Array.from(grouped.entries())
+      .sort((a, b) => b[0].localeCompare(a[0]))
+      .slice(0, 14);
+  }, [activities]);
+
+  const handleSaveSteps = async (e) => {
+    e.preventDefault();
+    setError('');
+    setFeedback('');
+
+    const num = Number(stepInput);
+    if (stepInput === '' || !Number.isFinite(num) || num < 0 || num > 200000) {
+      setError('Please enter a valid step count between 0 and 200,000.');
+      return;
+    }
+
+    setSaving(true);
+    try {
+      await saveDailySteps({ date: selectedDate, steps: num, mode: entryMode });
+      setFeedback(
+        entryMode === 'add'
+          ? `Added ${num.toLocaleString()} steps to ${selectedDate}.`
+          : `Updated manual step log for ${selectedDate} to ${num.toLocaleString()} steps.`
+      );
+      setStepInput('');
+    } catch (err) {
+      setError(err.message || 'Failed to update steps.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#151821]">
+            Steps Tracker
+          </h1>
+          <p className="text-sm text-stone-500">
+            Update daily step counts and monitor progress against your daily target.
+          </p>
+        </div>
+        <span className="self-start rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-bold text-teal-700">
+          {paceStatus}
+        </span>
+      </div>
+
+      <div className="flex items-start gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs text-indigo-800">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+        <span>
+          Steps are tracked from your manual entries and logged activities. Automatic phone step detection requires an external wearable or health API integration.
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="bento-card p-6 flex flex-col items-center justify-between gap-5">
+          <div className="w-full flex items-center justify-between">
+            <h2 className="text-base font-bold text-[#151821]">Daily Ring</h2>
+            <span className="metric-num rounded-lg bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-xs font-semibold text-teal-700">
+              {selectedDate}
+            </span>
+          </div>
+
+          <CircularProgress
+            value={currentSteps}
+            max={stepGoal}
+            size={190}
+            strokeWidth={14}
+            color="#0d9488"
+            label="Completed"
+            sublabel={`${currentSteps.toLocaleString()} steps`}
+          />
+
+          <div className="grid w-full grid-cols-3 gap-2 text-center">
+            <div className="bento-subcard p-2.5">
+              <p className="text-[10px] uppercase tracking-wider text-stone-400">Current</p>
+              <p className="metric-num mt-0.5 text-sm font-bold text-[#151821]">
+                {currentSteps.toLocaleString()}
+              </p>
+            </div>
+            <div className="bento-subcard p-2.5">
+              <p className="text-[10px] uppercase tracking-wider text-stone-400">Goal</p>
+              <p className="metric-num mt-0.5 text-sm font-bold text-teal-700">
+                {stepGoal.toLocaleString()}
+              </p>
+            </div>
+            <div className="bento-subcard p-2.5">
+              <p className="text-[10px] uppercase tracking-wider text-stone-400">Left</p>
+              <p className="metric-num mt-0.5 text-sm font-bold text-[#151821]">
+                {remainingSteps.toLocaleString()}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bento-card p-6 lg:col-span-2 flex flex-col justify-between gap-6">
+          <div>
+            <h2 className="text-base font-bold text-[#151821]">Manual Step Entry</h2>
+            <p className="text-xs text-stone-500">
+              Add steps to your daily total or set your exact manual step log.
+            </p>
+
+            <form onSubmit={handleSaveSteps} className="mt-4 space-y-4">
+              {error && (
+                <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+                  {error}
+                </div>
+              )}
+              {feedback && (
+                <div className="flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2.5 text-xs text-teal-800">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-600" />
+                  <span>{feedback}</span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-stone-700">Date</label>
+                  <input
+                    type="date"
+                    value={selectedDate}
+                    onChange={(e) => setSelectedDate(e.target.value)}
+                    className="input-field"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-stone-700">Steps</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="200000"
+                    placeholder="e.g., 3500"
+                    value={stepInput}
+                    onChange={(e) => setStepInput(e.target.value)}
+                    className="input-field metric-num"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+                    Update Mode
+                  </label>
+                  <select
+                    value={entryMode}
+                    onChange={(e) => setEntryMode(e.target.value)}
+                    className="input-field"
+                  >
+                    <option value="add">Add to manual log</option>
+                    <option value="set">Set manual log exact</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {[500, 1000, 2500, 5000].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setStepInput(String(preset))}
+                      className="rounded-lg border border-[#dcd9cf] bg-[#faf9f5] px-2.5 py-1 text-xs font-semibold text-stone-600 hover:bg-[#f0eee6]"
+                    >
+                      +{preset.toLocaleString()}
+                    </button>
+                  ))}
+                </div>
+
+                <button type="submit" disabled={saving} className="btn-primary">
+                  <Footprints className="h-4 w-4" />
+                  {saving ? 'Updating...' : 'Save Steps'}
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <h3 className="mb-3 text-sm font-bold text-[#151821]">
+              Weekly Step History {isShowingDemo ? '(Sample Preview)' : ''}
+            </h3>
+            <div className="h-52 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={weeklySteps} margin={{ top: 6, right: 6, left: -14, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e7e5dc" vertical={false} />
+                  <XAxis dataKey="day" tick={{ fill: '#6b7280', fontSize: 12 }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fill: '#6b7280', fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: '#ffffff',
+                      border: '1px solid #e4e2da',
+                      borderRadius: '12px',
+                      color: '#151821',
+                      fontSize: '12px',
+                    }}
+                    formatter={(val) => [`${Number(val).toLocaleString()} steps`, 'Steps']}
+                  />
+                  <ReferenceLine y={stepGoal} stroke="#0d9488" strokeDasharray="4 4" strokeOpacity={0.6} />
+                  <Bar dataKey="steps" fill="#0d9488" radius={[8, 8, 2, 2]} maxBarSize={36} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bento-card p-5">
+        <h2 className="text-base font-bold text-[#151821]">Saved Daily Step History</h2>
+        {dailyStepHistory.length === 0 ? (
+          <p className="mt-3 text-xs text-stone-500">
+            No personal step records logged yet. Use the form above to record your daily steps.
+          </p>
+        ) : (
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {dailyStepHistory.map(([date, total]) => {
+              const pct = Math.min(100, Math.round((total / stepGoal) * 100));
+              return (
+                <div key={date} className="bento-subcard p-3.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-stone-700">{date}</span>
+                    <span className="metric-num font-bold text-teal-700">{pct}%</span>
+                  </div>
+                  <p className="metric-num mt-1.5 text-lg font-bold text-[#151821]">
+                    {total.toLocaleString()} <span className="text-xs font-sans font-normal text-stone-400">steps</span>
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
