@@ -1,6 +1,6 @@
-# PulseTrack — Personal Fitness Management Web Application
+# FitTrack — Personal Fitness Management Web Application
 
-PulseTrack is a full-stack, responsive Personal Fitness Management Web Application built with React, Vite, Tailwind CSS, Recharts, Lucide React, Express.js, Firebase Authentication, and Cloud Firestore.
+FitTrack is a full-stack, responsive Personal Fitness Management Web Application built with React, Vite, Tailwind CSS, Recharts, Lucide React, Express.js, Firebase Authentication, and Cloud Firestore.
 
 ## Features
 

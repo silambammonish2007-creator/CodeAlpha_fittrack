@@ -59,7 +59,7 @@ const PAGE_TITLES = {
 
 function getInitials(name = '') {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'PT';
+  if (parts.length === 0) return 'FT';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
@@ -75,7 +75,7 @@ export default function DashboardLayout() {
     navigate('/login');
   };
 
-  const pageTitle = PAGE_TITLES[location.pathname] || 'PulseTrack Studio';
+  const pageTitle = PAGE_TITLES[location.pathname] || 'FitTrack Studio';
 
   const SidebarContent = ({ onItemClick }) => (
     <div className="flex h-full flex-col justify-between bg-[#151821] text-zinc-100">
@@ -87,7 +87,7 @@ export default function DashboardLayout() {
               <Activity className="h-5 w-5 stroke-[2.5]" />
             </div>
             <div>
-              <p className="text-sm font-extrabold tracking-tight text-white">PulseTrack</p>
+              <p className="text-sm font-extrabold tracking-tight text-white">FitTrack</p>
               <p className="text-[11px] font-medium text-orange-400">Athletic Studio</p>
             </div>
           </div>

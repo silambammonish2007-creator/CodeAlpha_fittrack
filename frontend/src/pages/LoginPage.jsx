@@ -73,7 +73,7 @@ export default function LoginPage() {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white">
             <Activity className="h-5 w-5 stroke-[2.5]" />
           </div>
-          <span className="text-lg font-extrabold tracking-tight">PulseTrack Studio</span>
+          <span className="text-lg font-extrabold tracking-tight">FitTrack Studio</span>
         </div>
 
         <div className="relative space-y-6 max-w-md">
@@ -104,7 +104,7 @@ export default function LoginPage() {
         </div>
 
         <p className="relative text-xs text-zinc-500">
-          PulseTrack Personal Fitness Management System
+          FitTrack Personal Fitness Management System
         </p>
       </div>
 
@@ -115,7 +115,7 @@ export default function LoginPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white">
               <Activity className="h-5 w-5 stroke-[2.5]" />
             </div>
-            <span className="text-lg font-extrabold tracking-tight text-[#151821]">PulseTrack</span>
+            <span className="text-lg font-extrabold tracking-tight text-[#151821]">FitTrack</span>
           </div>
 
           <div>

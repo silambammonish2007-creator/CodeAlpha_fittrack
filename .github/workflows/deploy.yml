@@ -1,4 +1,4 @@
-name: Deploy PulseTrack to GitHub Pages
+name: Deploy FitTrack to GitHub Pages
 
 on:
   push:

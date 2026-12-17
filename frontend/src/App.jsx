@@ -19,7 +19,7 @@ function LoadingScreen() {
       <div className="text-center">
         <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-orange-500 border-t-transparent" />
         <p className="mt-3 text-xs font-semibold text-stone-500">
-          Loading PulseTrack...
+          Loading FitTrack...
         </p>
       </div>
     </div>
