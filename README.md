@@ -96,3 +96,12 @@ npm run dev
 ```
 
 Open `http://localhost:5173` in your browser.
+
+### 4. Deploy to GitHub Pages
+
+This repository includes `.github/workflows/deploy.yml` configured for GitHub Pages (`HashRouter` + `/fit-track/` base path):
+
+1. Open your GitHub repository **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. (Optional) Add your `VITE_FIREBASE_*` keys under **Settings → Secrets and variables → Actions** if you want Firebase Cloud Sync on the live Pages site; otherwise it runs in Local Storage Mode automatically.
+4. Push to `main` — the workflow builds `frontend/dist` and deploys to `https://<username>.github.io/fit-track/`.

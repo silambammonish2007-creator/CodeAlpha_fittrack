@@ -52,17 +52,29 @@ export default function ActivitiesPage() {
 
   const handleExportCsv = async () => {
     if (filtered.length === 0) return;
-    const apiBase = import.meta.env.VITE_API_BASE_URL || '/api';
-    try {
-      const res = await fetch(`${apiBase}/activities/export-csv`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ activities: filtered }),
-      });
-      if (!res.ok) throw new Error('Backend export failed');
-      const blob = await res.blob();
-      triggerDownload(blob);
-    } catch {
+    const isLocalHost =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const configuredApi = import.meta.env.VITE_API_BASE_URL;
+
+    if (configuredApi || isLocalHost) {
+      const apiBase = configuredApi || '/api';
+      try {
+        const res = await fetch(`${apiBase}/activities/export-csv`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ activities: filtered }),
+        });
+        if (res.ok) {
+          const blob = await res.blob();
+          triggerDownload(blob);
+          return;
+        }
+      } catch {
+        // Fall through to client-side CSV export
+      }
+    }
+
+    {
       const headers = ['Date,Start Time,Activity Name,Category,Duration,Calories,Steps,Distance,Notes'];
       const rows = filtered.map((a) =>
         [

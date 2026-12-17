@@ -43,7 +43,12 @@ export default function DashboardPage() {
   const [quickAddingSteps, setQuickAddingSteps] = useState(false);
 
   useEffect(() => {
-    const apiBase = import.meta.env.VITE_API_BASE_URL || '/api';
+    const isLocalHost =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const configuredApi = import.meta.env.VITE_API_BASE_URL;
+    if (!configuredApi && !isLocalHost) return undefined;
+
+    const apiBase = configuredApi || '/api';
     let cancelled = false;
     fetch(`${apiBase}/motivation`)
       .then((res) => (res.ok ? res.json() : null))
