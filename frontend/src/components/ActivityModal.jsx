@@ -100,7 +100,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
             <label className="mb-1.5 block text-xs font-semibold text-stone-700">
               Category *
             </label>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {EXERCISE_CATEGORIES.map((cat) => {
                 const meta = getCategoryMeta(cat);
                 const Icon = meta.icon;
@@ -124,7 +124,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-stone-700">Date *</label>
               <input

@@ -121,7 +121,7 @@ export default function AnalyticsPage() {
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-[#e4e2da] bg-white p-1 self-start">
+        <div className="grid grid-cols-3 w-full sm:w-auto sm:inline-flex rounded-xl border border-[#e4e2da] bg-white p-1 self-start">
           {PERIODS.map((p) => (
             <button
               key={p.key}

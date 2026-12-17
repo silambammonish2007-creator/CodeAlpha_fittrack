@@ -155,7 +155,7 @@ export default function ActivitiesPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {['All', ...EXERCISE_CATEGORIES].map((cat) => {
             const active = categoryFilter === cat;
             return (
@@ -163,7 +163,7 @@ export default function ActivitiesPage() {
                 key={cat}
                 type="button"
                 onClick={() => setCategoryFilter(cat)}
-                className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                className={`shrink-0 rounded-full border px-3 py-1.5 sm:py-1 text-xs font-semibold transition ${
                   active
                     ? 'border-orange-500 bg-orange-50 text-orange-700'
                     : 'border-[#e4e2da] bg-[#faf9f5] text-stone-600 hover:bg-[#f0eee6]'

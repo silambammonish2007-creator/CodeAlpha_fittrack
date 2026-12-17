@@ -3,10 +3,13 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: #f4f3ee;
     color: #151821;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 
   ::-webkit-scrollbar {
@@ -42,19 +45,28 @@
     @apply font-mono tabular-nums tracking-tight;
   }
 
+  /* 16px on mobile prevents iOS Safari auto-zoom on focus */
   .input-field {
-    @apply w-full rounded-xl border border-[#dcd9cf] bg-white px-3.5 py-2.5 text-sm text-[#151821] placeholder-stone-400 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20;
+    @apply w-full rounded-xl border border-[#dcd9cf] bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#151821] placeholder-stone-400 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-orange-500/25 transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-[42px] sm:min-h-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-orange-500/25 transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#dcd9cf] bg-white px-4 py-2.5 text-sm font-semibold text-[#2d313d] transition hover:bg-[#f4f3ee] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-[42px] sm:min-h-0 items-center justify-center gap-2 rounded-xl border border-[#dcd9cf] bg-white px-4 py-2.5 text-sm font-semibold text-[#2d313d] transition hover:bg-[#f4f3ee] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .pill-tab {
     @apply rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

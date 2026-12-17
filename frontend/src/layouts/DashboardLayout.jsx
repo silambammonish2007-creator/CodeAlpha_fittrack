@@ -222,21 +222,21 @@ export default function DashboardLayout() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <NavLink to="/add-activity" className="btn-primary py-1.5 px-3.5 text-xs">
+          <div className="flex items-center gap-2 shrink-0">
+            <NavLink to="/add-activity" className="btn-primary whitespace-nowrap min-h-[36px] py-1.5 px-3 text-xs">
               <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
               <span>Quick Log</span>
             </NavLink>
           </div>
         </header>
 
-        <main className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-8">
+        <main className="mx-auto max-w-7xl px-3.5 py-5 pb-24 sm:px-6 sm:py-6 lg:px-8 lg:pb-8">
           <Outlet />
         </main>
       </div>
 
       {/* Mobile Bottom Quick Dock */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#e4e2da] bg-white/95 px-2 py-1.5 backdrop-blur-xl lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#e4e2da] bg-white/95 px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
         {[
           { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
           { to: '/steps', label: 'Steps', icon: Footprints },

@@ -113,22 +113,22 @@ export default function WeeklyActivityChart({ data, goals = {} }) {
         </ResponsiveContainer>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
-        <div className="bento-subcard p-3">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+        <div className="bento-subcard flex items-center justify-between p-3 sm:block">
           <p className="text-[11px] font-medium text-stone-500">Weekly Total</p>
-          <p className="metric-num mt-0.5 text-sm font-bold text-[#151821]">
+          <p className="metric-num sm:mt-0.5 text-sm font-bold text-[#151821]">
             {stats.total.toLocaleString()} <span className="text-[10px] font-normal text-stone-400">{metricMeta.unit}</span>
           </p>
         </div>
-        <div className="bento-subcard p-3">
+        <div className="bento-subcard flex items-center justify-between p-3 sm:block">
           <p className="text-[11px] font-medium text-stone-500">Daily Average</p>
-          <p className="metric-num mt-0.5 text-sm font-bold text-[#151821]">
+          <p className="metric-num sm:mt-0.5 text-sm font-bold text-[#151821]">
             {stats.avg.toLocaleString()} <span className="text-[10px] font-normal text-stone-400">{metricMeta.unit}</span>
           </p>
         </div>
-        <div className="bento-subcard p-3">
+        <div className="bento-subcard flex items-center justify-between p-3 sm:block">
           <p className="text-[11px] font-medium text-stone-500">Peak Day</p>
-          <p className="metric-num mt-0.5 text-sm font-bold text-orange-600">
+          <p className="metric-num sm:mt-0.5 text-sm font-bold text-orange-600">
             {stats.best.day} ({Number(stats.best[activeMetric] || 0).toLocaleString()})
           </p>
         </div>

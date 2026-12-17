@@ -12,9 +12,10 @@ export default function CircularProgress({
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (pct / 100) * circumference;
+  const isCompact = size <= 100;
 
   return (
-    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
+    <div className="relative inline-flex items-center justify-center shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90 transform">
         <circle
           cx={size / 2}
@@ -37,12 +38,12 @@ export default function CircularProgress({
           className="transition-all duration-500 ease-out"
         />
       </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
-        <span className="metric-num text-2xl font-bold text-[#151821]">
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+        <span className={`metric-num font-bold text-[#151821] ${isCompact ? 'text-base' : 'text-2xl'}`}>
           {pct}%
         </span>
         {label && (
-          <span className="mt-0.5 text-[11px] font-semibold text-stone-600">
+          <span className={`font-semibold text-stone-600 ${isCompact ? 'text-[10px]' : 'mt-0.5 text-[11px]'}`}>
             {label}
           </span>
         )}

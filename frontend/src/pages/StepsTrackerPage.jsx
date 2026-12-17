@@ -214,21 +214,21 @@ export default function StepsTrackerPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <div className="flex flex-wrap gap-1.5">
                   {[500, 1000, 2500, 5000].map((preset) => (
                     <button
                       key={preset}
                       type="button"
                       onClick={() => setStepInput(String(preset))}
-                      className="rounded-lg border border-[#dcd9cf] bg-[#faf9f5] px-2.5 py-1 text-xs font-semibold text-stone-600 hover:bg-[#f0eee6]"
+                      className="rounded-lg border border-[#dcd9cf] bg-[#faf9f5] px-3 py-1.5 sm:px-2.5 sm:py-1 text-xs font-semibold text-stone-600 hover:bg-[#f0eee6]"
                     >
                       +{preset.toLocaleString()}
                     </button>
                   ))}
                 </div>
 
-                <button type="submit" disabled={saving} className="btn-primary">
+                <button type="submit" disabled={saving} className="btn-primary w-full sm:w-auto">
                   <Footprints className="h-4 w-4" />
                   {saving ? 'Updating...' : 'Save Steps'}
                 </button>

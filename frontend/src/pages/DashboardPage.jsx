@@ -149,16 +149,16 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#eceae2] pt-4">
+          <div className="flex flex-col gap-3 border-t border-[#eceae2] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400 mr-1">
+              <span className="w-full text-[11px] font-bold uppercase tracking-wider text-stone-400 sm:w-auto sm:mr-1">
                 Quick Log:
               </span>
               <button
                 type="button"
                 disabled={quickAddingSteps}
                 onClick={() => handleQuickAddSteps(1000)}
-                className="btn-secondary py-1.5 px-3 text-xs"
+                className="btn-secondary flex-1 sm:flex-initial py-2 px-3 text-xs"
               >
                 <Plus className="h-3.5 w-3.5 text-teal-600" />
                 1,000 Steps
@@ -167,14 +167,14 @@ export default function DashboardPage() {
                 type="button"
                 disabled={quickAddingSteps}
                 onClick={() => handleQuickAddSteps(2500)}
-                className="btn-secondary py-1.5 px-3 text-xs"
+                className="btn-secondary flex-1 sm:flex-initial py-2 px-3 text-xs"
               >
                 <Plus className="h-3.5 w-3.5 text-teal-600" />
                 2,500 Steps
               </button>
             </div>
 
-            <Link to="/add-activity" className="btn-primary py-2 px-4 text-xs">
+            <Link to="/add-activity" className="btn-primary w-full sm:w-auto py-2.5 sm:py-2 px-4 text-xs">
               <PlusCircle className="h-4 w-4" />
               New Workout / Activity
             </Link>
@@ -193,7 +193,7 @@ export default function DashboardPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 place-items-center py-1">
+          <div className="flex flex-wrap items-center justify-around gap-3 py-1 sm:grid sm:grid-cols-3 sm:gap-2 sm:place-items-center">
             <CircularProgress
               value={todaySummary.steps}
               max={stepGoal}

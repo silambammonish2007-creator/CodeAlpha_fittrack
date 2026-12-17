@@ -97,14 +97,14 @@ export default function WorkoutsPage() {
       </div>
 
       <div className="bento-card p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {['All', ...EXERCISE_CATEGORIES].map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setCategoryFilter(cat)}
-                className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                className={`shrink-0 rounded-full border px-3 py-1.5 sm:py-1 text-xs font-semibold transition ${
                   categoryFilter === cat
                     ? 'border-orange-500 bg-orange-50 text-orange-700'
                     : 'border-[#e4e2da] bg-[#faf9f5] text-stone-600 hover:bg-[#f0eee6]'
@@ -120,13 +120,13 @@ export default function WorkoutsPage() {
               type="date"
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="input-field py-1.5 text-xs"
+              className="input-field py-1.5 text-sm sm:text-xs"
             />
             {dateFilter && (
               <button
                 type="button"
                 onClick={() => setDateFilter('')}
-                className="btn-secondary py-1.5 px-3 text-xs"
+                className="btn-secondary min-h-[38px] py-1.5 px-3 text-xs"
               >
                 Clear
               </button>
