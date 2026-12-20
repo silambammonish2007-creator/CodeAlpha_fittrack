@@ -1,5 +1,6 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
+  fetchUserProfile,
   loginUser,
   logoutUser,
   registerUser,
@@ -49,6 +50,16 @@ export function AuthProvider({ children }) {
     return updated;
   };
 
+  const refreshProfile = useCallback(async () => {
+    if (!user?.userId) return null;
+    const fresh = await fetchUserProfile(user.userId, {
+      fullName: user.fullName,
+      email: user.email,
+    });
+    if (fresh) setUser(fresh);
+    return fresh;
+  }, [user?.userId, user?.fullName, user?.email]);
+
   return (
     <AuthContext.Provider
       value={{
@@ -60,6 +71,7 @@ export function AuthProvider({ children }) {
         logout,
         resetPassword,
         saveProfile,
+        refreshProfile,
       }}
     >
       {children}

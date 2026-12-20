@@ -19,6 +19,12 @@ export const DEFAULT_GOALS = {
   workoutGoal: 60,
 };
 
+export const DEFAULT_PROFILE_DETAILS = {
+  age: '',
+  gender: 'Male',
+  profileImage: '',
+};
+
 export const DEFAULT_PREFERENCES = {
   notifications: {
     dailyReminder: true,
@@ -122,6 +128,10 @@ export async function fetchUserProfile(userId, fallback = {}) {
           stepGoal: Number(data.stepGoal ?? DEFAULT_GOALS.stepGoal),
           calorieGoal: Number(data.calorieGoal ?? DEFAULT_GOALS.calorieGoal),
           workoutGoal: Number(data.workoutGoal ?? DEFAULT_GOALS.workoutGoal),
+          age: data.age !== undefined && data.age !== '' ? Number(data.age) : '',
+          gender: data.gender || DEFAULT_PROFILE_DETAILS.gender,
+          profileImage: data.profileImage || '',
+          updatedAt: data.updatedAt?.toDate ? data.updatedAt.toDate().toISOString() : data.updatedAt || '',
           notifications: data.notifications || DEFAULT_PREFERENCES.notifications,
         };
         cacheUserProfile(userId, normalized);
@@ -139,6 +149,7 @@ export async function fetchUserProfile(userId, fallback = {}) {
       email: fallback.email || '',
       createdAt: new Date().toISOString(),
       ...DEFAULT_GOALS,
+      ...DEFAULT_PROFILE_DETAILS,
       ...DEFAULT_PREFERENCES,
     };
     try {
@@ -176,6 +187,7 @@ export async function registerUser({ fullName, email, password }) {
       email: cleanEmail,
       createdAt: new Date().toISOString(),
       ...DEFAULT_GOALS,
+      ...DEFAULT_PROFILE_DETAILS,
       ...DEFAULT_PREFERENCES,
     };
 
@@ -201,6 +213,7 @@ export async function registerUser({ fullName, email, password }) {
     passwordHash,
     createdAt: new Date().toISOString(),
     ...DEFAULT_GOALS,
+    ...DEFAULT_PROFILE_DETAILS,
     ...DEFAULT_PREFERENCES,
   };
 
@@ -271,17 +284,24 @@ export async function requestPasswordReset(email) {
 }
 
 export async function updateUserProfile(userId, updates) {
+  const nowIso = new Date().toISOString();
   const sanitized = {
     ...(updates.fullName !== undefined ? { fullName: updates.fullName.trim() } : {}),
+    ...(updates.age !== undefined
+      ? { age: updates.age === '' || updates.age === null ? '' : Number(updates.age) }
+      : {}),
+    ...(updates.gender !== undefined ? { gender: updates.gender } : {}),
+    ...(updates.profileImage !== undefined ? { profileImage: updates.profileImage } : {}),
     ...(updates.stepGoal !== undefined ? { stepGoal: Math.max(500, Number(updates.stepGoal)) } : {}),
     ...(updates.calorieGoal !== undefined ? { calorieGoal: Math.max(50, Number(updates.calorieGoal)) } : {}),
     ...(updates.workoutGoal !== undefined ? { workoutGoal: Math.max(5, Number(updates.workoutGoal)) } : {}),
     ...(updates.notifications !== undefined ? { notifications: updates.notifications } : {}),
+    updatedAt: nowIso,
   };
 
   if (isFirebaseConfigured && db) {
     const userRef = doc(db, 'users', userId);
-    await updateDoc(userRef, sanitized);
+    await updateDoc(userRef, { ...sanitized, updatedAt: serverTimestamp() });
     if (sanitized.fullName && auth?.currentUser) {
       await updateProfile(auth.currentUser, { displayName: sanitized.fullName });
     }

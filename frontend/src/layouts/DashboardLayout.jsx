@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { getResolvedAvatar } from '../utils/avatarUtils';
 
 const NAV_GROUPS = [
   {
@@ -76,6 +77,8 @@ export default function DashboardLayout() {
   };
 
   const pageTitle = PAGE_TITLES[location.pathname] || 'FitTrack Studio';
+
+  const sidebarAvatar = getResolvedAvatar(user);
 
   const SidebarContent = ({ onItemClick }) => (
     <div className="flex h-full flex-col justify-between bg-[#121A17] text-[#F4F7F2]">
@@ -151,9 +154,17 @@ export default function DashboardLayout() {
       {/* Footer user & logout */}
       <div className="border-t border-[#29362F] p-3 space-y-2">
         <div className="flex items-center gap-2.5 rounded-xl border border-[#29362F] bg-[#19231F] p-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#B6F23A]/15 text-xs font-bold text-[#B6F23A] border border-[#B6F23A]/30">
-            {getInitials(user?.fullName)}
-          </div>
+          {sidebarAvatar ? (
+            <img
+              src={sidebarAvatar}
+              alt={user?.fullName || 'Athlete'}
+              className="h-9 w-9 shrink-0 rounded-xl border border-[#B6F23A]/40 object-cover bg-[#121A17]"
+            />
+          ) : (
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#B6F23A]/15 text-xs font-bold text-[#B6F23A] border border-[#B6F23A]/30">
+              {getInitials(user?.fullName)}
+            </div>
+          )}
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-semibold text-[#F4F7F2]">
               {user?.fullName || 'Athlete'}
