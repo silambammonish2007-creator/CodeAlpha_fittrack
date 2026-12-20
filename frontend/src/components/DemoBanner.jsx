@@ -8,22 +8,22 @@ export default function DemoBanner() {
   if (!isShowingDemo) return null;
 
   return (
-    <div className="bento-card border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50/50 to-white p-4">
+    <div className="bento-card border-[#FFB547]/40 bg-[#19231F] p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 border border-amber-200">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFB547]/15 text-[#FFB547] border border-[#FFB547]/30">
             <Sparkles className="h-4 w-4" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-amber-200/70 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-900">
+              <span className="rounded-md bg-[#FFB547]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFB547]">
                 Demo Preview Active
               </span>
-              <h3 className="text-sm font-bold text-[#151821]">
+              <h3 className="text-sm font-bold text-[#F4F7F2]">
                 Exploring Sample Monday–Sunday Metrics
               </h3>
             </div>
-            <p className="mt-0.5 text-xs text-stone-600">
+            <p className="mt-0.5 text-xs text-[#A1ADA5]">
               Sample records are isolated from your personal database. Log a real activity or switch to your own records anytime.
             </p>
           </div>

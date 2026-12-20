@@ -64,42 +64,42 @@ export default function ProfilePage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#151821]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F4F7F2]">
             My Profile
           </h1>
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-[#A1ADA5]">
             Manage your athlete profile and customize daily fitness targets.
           </p>
         </div>
 
-        <button type="button" onClick={handleLogout} className="btn-secondary text-red-600 self-start">
+        <button type="button" onClick={handleLogout} className="btn-secondary text-[#F05252] self-start">
           <LogOut className="h-4 w-4" />
           Logout
         </button>
       </div>
 
       {message && (
-        <div className="flex items-center gap-2 rounded-2xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-800">
-          <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-600" />
+        <div className="flex items-center gap-2 rounded-xl border border-[#38C982]/40 bg-[#38C982]/12 p-4 text-sm text-[#38C982]">
+          <CheckCircle2 className="h-5 w-5 shrink-0" />
           <span>{message}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="rounded-xl border border-[#F05252]/40 bg-[#F05252]/12 p-4 text-sm text-[#F05252]">
           {error}
         </div>
       )}
 
       <div className="bento-card p-6 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#eceae2] pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#29362F] pb-5">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 border border-orange-200">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#B6F23A]/15 text-[#B6F23A] border border-[#B6F23A]/30">
               <User className="h-7 w-7" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#151821]">{user?.fullName}</h2>
-              <p className="text-sm text-stone-500">{user?.email}</p>
+              <h2 className="text-lg font-bold text-[#F4F7F2]">{user?.fullName}</h2>
+              <p className="text-sm text-[#A1ADA5]">{user?.email}</p>
             </div>
           </div>
 
@@ -113,7 +113,7 @@ export default function ProfilePage() {
         <form onSubmit={handleSave} className="space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
                 Full Name
               </label>
               <input
@@ -121,24 +121,24 @@ export default function ProfilePage() {
                 disabled={!editing}
                 value={form.fullName}
                 onChange={(e) => setForm((p) => ({ ...p, fullName: e.target.value }))}
-                className="input-field disabled:opacity-70"
+                className="input-field disabled:opacity-65"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
                 Email Address
               </label>
               <input
                 type="email"
                 disabled
                 value={user?.email || ''}
-                className="input-field opacity-60 cursor-not-allowed"
+                className="input-field opacity-55 cursor-not-allowed"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
                 Daily Step Goal
               </label>
               <input
@@ -147,12 +147,12 @@ export default function ProfilePage() {
                 min="500"
                 value={form.stepGoal}
                 onChange={(e) => setForm((p) => ({ ...p, stepGoal: e.target.value }))}
-                className="input-field metric-num disabled:opacity-70"
+                className="input-field metric-num disabled:opacity-65"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
                 Daily Calorie Goal (kcal)
               </label>
               <input
@@ -161,12 +161,12 @@ export default function ProfilePage() {
                 min="50"
                 value={form.calorieGoal}
                 onChange={(e) => setForm((p) => ({ ...p, calorieGoal: e.target.value }))}
-                className="input-field metric-num disabled:opacity-70"
+                className="input-field metric-num disabled:opacity-65"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
                 Daily Workout Duration Goal (minutes)
               </label>
               <input
@@ -175,13 +175,13 @@ export default function ProfilePage() {
                 min="5"
                 value={form.workoutGoal}
                 onChange={(e) => setForm((p) => ({ ...p, workoutGoal: e.target.value }))}
-                className="input-field metric-num disabled:opacity-70"
+                className="input-field metric-num disabled:opacity-65"
               />
             </div>
           </div>
 
           {editing && (
-            <div className="flex justify-end gap-3 border-t border-[#eceae2] pt-4">
+            <div className="flex justify-end gap-3 border-t border-[#29362F] pt-4">
               <button
                 type="button"
                 onClick={() => {

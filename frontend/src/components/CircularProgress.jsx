@@ -3,7 +3,7 @@ export default function CircularProgress({
   max = 100,
   size = 152,
   strokeWidth = 11,
-  color = '#0d9488',
+  color = '#B6F23A',
   label,
   sublabel,
 }) {
@@ -22,7 +22,7 @@ export default function CircularProgress({
           cy={size / 2}
           r={radius}
           fill="transparent"
-          stroke="#eceae2"
+          stroke="#29362F"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -39,16 +39,16 @@ export default function CircularProgress({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
-        <span className={`metric-num font-bold text-[#151821] ${isCompact ? 'text-base' : 'text-2xl'}`}>
+        <span className={`metric-num font-bold text-[#F4F7F2] ${isCompact ? 'text-base' : 'text-2xl'}`}>
           {pct}%
         </span>
         {label && (
-          <span className={`font-semibold text-stone-600 ${isCompact ? 'text-[10px]' : 'mt-0.5 text-[11px]'}`}>
+          <span className={`font-semibold text-[#A1ADA5] ${isCompact ? 'text-[10px]' : 'mt-0.5 text-[11px]'}`}>
             {label}
           </span>
         )}
         {sublabel && (
-          <span className="text-[10px] text-stone-400 truncate max-w-full">
+          <span className="text-[10px] text-[#69766E] truncate max-w-full">
             {sublabel}
           </span>
         )}

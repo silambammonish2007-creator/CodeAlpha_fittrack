@@ -74,33 +74,31 @@ export default function ActivitiesPage() {
       }
     }
 
-    {
-      const headers = ['Date,Start Time,Activity Name,Category,Duration,Calories,Steps,Distance,Notes'];
-      const rows = filtered.map((a) =>
-        [
-          a.activityDate,
-          a.startTime,
-          `"${String(a.activityName || '').replace(/"/g, '""')}"`,
-          a.category,
-          a.duration,
-          a.caloriesBurned,
-          a.steps || 0,
-          a.distance || 0,
-          `"${String(a.notes || '').replace(/"/g, '""')}"`,
-        ].join(',')
-      );
-      triggerDownload(new Blob([[...headers, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' }));
-    }
+    const headers = ['Date,Start Time,Activity Name,Category,Duration,Calories,Steps,Distance,Notes'];
+    const rows = filtered.map((a) =>
+      [
+        a.activityDate,
+        a.startTime,
+        `"${String(a.activityName || '').replace(/"/g, '""')}"`,
+        a.category,
+        a.duration,
+        a.caloriesBurned,
+        a.steps || 0,
+        a.distance || 0,
+        `"${String(a.notes || '').replace(/"/g, '""')}"`,
+      ].join(',')
+    );
+    triggerDownload(new Blob([[...headers, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' }));
   };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#151821]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F4F7F2]">
             My Activities
           </h1>
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-[#A1ADA5]">
             Browse, filter, edit, or export your saved fitness sessions.
           </p>
         </div>
@@ -126,7 +124,7 @@ export default function ActivitiesPage() {
       <div className="bento-card p-4 space-y-3.5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="relative sm:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#69766E]" />
             <input
               type="text"
               placeholder="Search activities by name or notes..."
@@ -165,8 +163,8 @@ export default function ActivitiesPage() {
                 onClick={() => setCategoryFilter(cat)}
                 className={`shrink-0 rounded-full border px-3 py-1.5 sm:py-1 text-xs font-semibold transition ${
                   active
-                    ? 'border-orange-500 bg-orange-50 text-orange-700'
-                    : 'border-[#e4e2da] bg-[#faf9f5] text-stone-600 hover:bg-[#f0eee6]'
+                    ? 'border-[#B6F23A] bg-[#B6F23A] text-[#0B0F0E]'
+                    : 'border-[#29362F] bg-[#121A17] text-[#A1ADA5] hover:text-[#F4F7F2]'
                 }`}
               >
                 {cat}
@@ -179,13 +177,13 @@ export default function ActivitiesPage() {
       {/* Activity Cards */}
       <div className="bento-card p-5">
         {loading ? (
-          <p className="py-10 text-center text-sm text-stone-500">Loading activities...</p>
+          <p className="py-10 text-center text-sm text-[#A1ADA5]">Loading activities...</p>
         ) : filtered.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="text-sm font-semibold text-[#151821]">
+            <p className="text-sm font-semibold text-[#F4F7F2]">
               No saved activities match your filter
             </p>
-            <p className="mt-1 text-xs text-stone-500">
+            <p className="mt-1 text-xs text-[#A1ADA5]">
               Log a new workout or clear your filters to see all records.
             </p>
           </div>
@@ -199,7 +197,7 @@ export default function ActivitiesPage() {
               return (
                 <div
                   key={item.activityId}
-                  className="bento-subcard flex flex-col gap-3 p-4 transition hover:border-[#d2cfc3] md:flex-row md:items-center md:justify-between"
+                  className="bento-subcard flex flex-col gap-3 p-4 hover:border-[#3A4D43] md:flex-row md:items-center md:justify-between"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${meta.iconBgClass}`}>
@@ -207,31 +205,31 @@ export default function ActivitiesPage() {
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-bold text-[#151821]">{item.activityName}</p>
+                        <p className="font-bold text-[#F4F7F2]">{item.activityName}</p>
                         <span className={`inline-flex rounded-md border px-2 py-0.5 text-[10px] font-semibold ${meta.badgeClass}`}>
                           {item.category}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs text-stone-500">
+                      <p className="mt-0.5 text-xs text-[#69766E]">
                         {item.activityDate} • {item.startTime}
                         {item.distance ? ` • ${item.distance} km` : ''}
                       </p>
                       {item.notes && (
-                        <p className="mt-1 text-xs text-stone-500 line-clamp-1">{item.notes}</p>
+                        <p className="mt-1 text-xs text-[#A1ADA5] line-clamp-1">{item.notes}</p>
                       )}
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 md:justify-end">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="metric-num rounded-lg bg-indigo-50 border border-indigo-200/70 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                      <span className="metric-num rounded-lg bg-[#19231F] border border-[#29362F] px-2.5 py-1 text-xs font-semibold text-[#38C982]">
                         {item.duration} min
                       </span>
-                      <span className="metric-num rounded-lg bg-orange-50 border border-orange-200/70 px-2.5 py-1 text-xs font-semibold text-orange-700">
+                      <span className="metric-num rounded-lg bg-[#19231F] border border-[#29362F] px-2.5 py-1 text-xs font-semibold text-[#78D64B]">
                         {Number(item.caloriesBurned || 0).toLocaleString()} kcal
                       </span>
                       {Number(item.steps || 0) > 0 && (
-                        <span className="metric-num rounded-lg bg-teal-50 border border-teal-200/70 px-2.5 py-1 text-xs font-semibold text-teal-700">
+                        <span className="metric-num rounded-lg bg-[#19231F] border border-[#29362F] px-2.5 py-1 text-xs font-semibold text-[#B6F23A]">
                           {Number(item.steps).toLocaleString()} steps
                         </span>
                       )}
@@ -241,7 +239,7 @@ export default function ActivitiesPage() {
                       <button
                         type="button"
                         onClick={() => setEditing(item)}
-                        className="rounded-xl border border-[#dcd9cf] bg-white p-2 text-stone-600 hover:bg-stone-50 hover:text-indigo-600"
+                        className="rounded-xl border border-[#29362F] bg-[#19231F] p-2 text-[#A1ADA5] hover:border-[#B6F23A]/50 hover:text-[#B6F23A]"
                         title="Edit activity"
                       >
                         <Edit3 className="h-4 w-4" />
@@ -253,14 +251,14 @@ export default function ActivitiesPage() {
                             type="button"
                             disabled={deletingId === item.activityId}
                             onClick={() => handleDelete(item.activityId)}
-                            className="rounded-lg bg-red-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-red-700"
+                            className="rounded-lg bg-[#F05252] px-2.5 py-1.5 text-xs font-semibold text-white hover:opacity-90"
                           >
                             Confirm
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId('')}
-                            className="rounded-lg border border-[#dcd9cf] bg-white px-2 py-1.5 text-xs text-stone-600"
+                            className="rounded-lg border border-[#29362F] bg-[#19231F] px-2 py-1.5 text-xs text-[#A1ADA5]"
                           >
                             Cancel
                           </button>
@@ -269,7 +267,7 @@ export default function ActivitiesPage() {
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(item.activityId)}
-                          className="rounded-xl border border-[#dcd9cf] bg-white p-2 text-stone-600 hover:bg-red-50 hover:text-red-600"
+                          className="rounded-xl border border-[#29362F] bg-[#19231F] p-2 text-[#A1ADA5] hover:border-[#F05252]/50 hover:text-[#F05252]"
                           title="Delete activity"
                         >
                           <Trash2 className="h-4 w-4" />

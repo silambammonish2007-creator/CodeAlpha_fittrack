@@ -58,17 +58,17 @@ export default function ActivityModal({ activity, onClose, onSave }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
       <div className="bento-card w-full max-w-xl max-h-[90vh] overflow-y-auto p-6">
-        <div className="flex items-center justify-between border-b border-[#eceae2] pb-4">
+        <div className="flex items-center justify-between border-b border-[#29362F] pb-4">
           <div>
-            <h2 className="text-lg font-bold text-[#151821]">Edit Activity</h2>
-            <p className="text-xs text-stone-500">Update session metrics and save changes</p>
+            <h2 className="text-lg font-bold text-[#F4F7F2]">Edit Activity</h2>
+            <p className="text-xs text-[#A1ADA5]">Update session metrics and save changes</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl p-2 text-stone-500 hover:bg-stone-100"
+            className="rounded-xl p-2 text-[#A1ADA5] hover:bg-[#121A17] hover:text-[#F4F7F2]"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
@@ -77,13 +77,13 @@ export default function ActivityModal({ activity, onClose, onSave }) {
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {error && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+            <div className="rounded-xl border border-[#F05252]/40 bg-[#F05252]/12 px-3.5 py-2.5 text-xs text-[#F05252]">
               {error}
             </div>
           )}
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+            <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
               Activity Name *
             </label>
             <input
@@ -97,7 +97,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+            <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
               Category *
             </label>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -112,8 +112,8 @@ export default function ActivityModal({ activity, onClose, onSave }) {
                     onClick={() => setForm((p) => ({ ...p, category: cat }))}
                     className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-semibold transition ${
                       active
-                        ? 'border-orange-500 bg-orange-50 text-orange-700'
-                        : 'border-[#e4e2da] text-stone-600 hover:bg-stone-50'
+                        ? 'border-[#B6F23A] bg-[#B6F23A]/15 text-[#B6F23A]'
+                        : 'border-[#29362F] bg-[#121A17] text-[#A1ADA5] hover:text-[#F4F7F2]'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -126,7 +126,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">Date *</label>
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">Date *</label>
               <input
                 type="date"
                 name="activityDate"
@@ -138,7 +138,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">Start Time *</label>
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">Start Time *</label>
               <input
                 type="time"
                 name="startTime"
@@ -150,7 +150,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
                 Duration (min) *
               </label>
               <input
@@ -166,7 +166,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
                 Calories Burned (kcal) *
               </label>
               <input
@@ -182,7 +182,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
                 Steps (optional)
               </label>
               <input
@@ -196,7 +196,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
                 Distance km (optional)
               </label>
               <input
@@ -212,7 +212,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+            <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
               Notes (optional)
             </label>
             <textarea
@@ -224,7 +224,7 @@ export default function ActivityModal({ activity, onClose, onSave }) {
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 border-t border-[#eceae2] pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-[#29362F] pt-4">
             <button type="button" onClick={onClose} className="btn-secondary">
               Cancel
             </button>

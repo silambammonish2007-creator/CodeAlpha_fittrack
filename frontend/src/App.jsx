@@ -15,10 +15,10 @@ import WorkoutsPage from './pages/WorkoutsPage';
 
 function LoadingScreen() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f4f3ee]">
+    <div className="flex min-h-screen items-center justify-center bg-[#0B0F0E]">
       <div className="text-center">
-        <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-orange-500 border-t-transparent" />
-        <p className="mt-3 text-xs font-semibold text-stone-500">
+        <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#B6F23A] border-t-transparent" />
+        <p className="mt-3 text-xs font-semibold text-[#A1ADA5]">
           Loading FitTrack...
         </p>
       </div>

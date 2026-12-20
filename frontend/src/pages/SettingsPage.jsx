@@ -60,35 +60,35 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-[#151821]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#F4F7F2]">
           Settings
         </h1>
-        <p className="text-sm text-stone-500">
+        <p className="text-sm text-[#A1ADA5]">
           Customize your fitness targets, profile details, and notification preferences.
         </p>
       </div>
 
       {savedMsg && (
-        <div className="flex items-center gap-2 rounded-2xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-800">
-          <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-600" />
+        <div className="flex items-center gap-2 rounded-xl border border-[#38C982]/40 bg-[#38C982]/12 p-4 text-sm text-[#38C982]">
+          <CheckCircle2 className="h-5 w-5 shrink-0" />
           <span>{savedMsg}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="rounded-xl border border-[#F05252]/40 bg-[#F05252]/12 p-4 text-sm text-[#F05252]">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSaveSettings} className="bento-card p-6 space-y-6">
         <div className="space-y-4">
-          <h2 className="text-base font-bold text-[#151821]">
+          <h2 className="text-base font-bold text-[#F4F7F2]">
             Profile & Fitness Goals
           </h2>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-stone-700">
+            <label className="mb-1.5 block text-xs font-semibold text-[#A1ADA5]">
               Full Name
             </label>
             <input
@@ -101,7 +101,7 @@ export default function SettingsPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="bento-subcard p-3.5 space-y-2">
-              <label className="block text-xs font-semibold text-stone-700">
+              <label className="block text-xs font-semibold text-[#A1ADA5]">
                 Daily Step Goal
               </label>
               <input
@@ -118,12 +118,12 @@ export default function SettingsPage() {
                 step="500"
                 value={Math.min(25000, Math.max(2000, Number(stepGoal) || 10000))}
                 onChange={(e) => setStepGoal(e.target.value)}
-                className="w-full accent-teal-600"
+                className="w-full accent-[#B6F23A]"
               />
             </div>
 
             <div className="bento-subcard p-3.5 space-y-2">
-              <label className="block text-xs font-semibold text-stone-700">
+              <label className="block text-xs font-semibold text-[#A1ADA5]">
                 Daily Calories (kcal)
               </label>
               <input
@@ -140,12 +140,12 @@ export default function SettingsPage() {
                 step="50"
                 value={Math.min(2000, Math.max(200, Number(calorieGoal) || 500))}
                 onChange={(e) => setCalorieGoal(e.target.value)}
-                className="w-full accent-orange-500"
+                className="w-full accent-[#78D64B]"
               />
             </div>
 
             <div className="bento-subcard p-3.5 space-y-2">
-              <label className="block text-xs font-semibold text-stone-700">
+              <label className="block text-xs font-semibold text-[#A1ADA5]">
                 Workout Goal (min)
               </label>
               <input
@@ -162,16 +162,16 @@ export default function SettingsPage() {
                 step="5"
                 value={Math.min(180, Math.max(15, Number(workoutGoal) || 60))}
                 onChange={(e) => setWorkoutGoal(e.target.value)}
-                className="w-full accent-indigo-600"
+                className="w-full accent-[#38C982]"
               />
             </div>
           </div>
         </div>
 
-        <div className="border-t border-[#eceae2] pt-5 space-y-3">
+        <div className="border-t border-[#29362F] pt-5 space-y-3">
           <div className="flex items-center gap-2">
-            <Bell className="h-4 w-4 text-indigo-600" />
-            <h2 className="text-base font-bold text-[#151821]">
+            <Bell className="h-4 w-4 text-[#B6F23A]" />
+            <h2 className="text-base font-bold text-[#F4F7F2]">
               Notification Preferences
             </h2>
           </div>
@@ -195,11 +195,11 @@ export default function SettingsPage() {
           ].map((pref) => (
             <label
               key={pref.key}
-              className="bento-subcard flex cursor-pointer items-center justify-between p-3.5"
+              className="bento-subcard flex cursor-pointer items-center justify-between p-3.5 hover:border-[#3A4D43]"
             >
               <div>
-                <p className="text-sm font-semibold text-[#151821]">{pref.title}</p>
-                <p className="text-xs text-stone-500">{pref.desc}</p>
+                <p className="text-sm font-semibold text-[#F4F7F2]">{pref.title}</p>
+                <p className="text-xs text-[#A1ADA5]">{pref.desc}</p>
               </div>
               <input
                 type="checkbox"
@@ -207,17 +207,17 @@ export default function SettingsPage() {
                 onChange={(e) =>
                   setNotifications((prev) => ({ ...prev, [pref.key]: e.target.checked }))
                 }
-                className="h-4 w-4 rounded border-stone-300 text-orange-500 focus:ring-orange-500"
+                className="h-4 w-4 rounded border-[#29362F] bg-[#19231F] accent-[#B6F23A]"
               />
             </label>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#eceae2] pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#29362F] pt-4">
           <button
             type="button"
             onClick={handleLogout}
-            className="btn-secondary text-red-600"
+            className="btn-secondary text-[#F05252]"
           >
             <LogOut className="h-4 w-4" />
             Account Logout

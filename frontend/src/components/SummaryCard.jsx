@@ -1,20 +1,20 @@
 import ProgressBar from './ProgressBar';
 
 const ACCENT_MAP = {
-  teal: {
-    pill: 'bg-teal-50 text-teal-600 border-teal-200',
-    pctText: 'text-teal-700',
-    bar: 'teal',
+  neon: {
+    pill: 'bg-[#B6F23A]/12 text-[#B6F23A] border-[#B6F23A]/25',
+    pctText: 'text-[#B6F23A]',
+    bar: 'neon',
   },
-  coral: {
-    pill: 'bg-orange-50 text-orange-600 border-orange-200',
-    pctText: 'text-orange-600',
-    bar: 'coral',
+  secondary: {
+    pill: 'bg-[#78D64B]/12 text-[#78D64B] border-[#78D64B]/25',
+    pctText: 'text-[#78D64B]',
+    bar: 'secondary',
   },
-  indigo: {
-    pill: 'bg-indigo-50 text-indigo-600 border-indigo-200',
-    pctText: 'text-indigo-700',
-    bar: 'indigo',
+  success: {
+    pill: 'bg-[#38C982]/12 text-[#38C982] border-[#38C982]/25',
+    pctText: 'text-[#38C982]',
+    bar: 'success',
   },
 };
 
@@ -26,11 +26,11 @@ export default function SummaryCard({
   remainingLabel,
   progressValue,
   progressMax,
-  accent = 'teal',
+  accent = 'neon',
   icon: Icon,
   subtitle,
 }) {
-  const style = ACCENT_MAP[accent] || ACCENT_MAP.teal;
+  const style = ACCENT_MAP[accent] || ACCENT_MAP.neon;
   const hasProgress = typeof progressValue === 'number' && typeof progressMax === 'number' && progressMax > 0;
   const pct = hasProgress ? Math.min(100, Math.round((progressValue / progressMax) * 100)) : null;
 
@@ -38,15 +38,15 @@ export default function SummaryCard({
     <div className="bento-card-interactive p-5 flex flex-col justify-between gap-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A1ADA5]">
             {title}
           </p>
           <div className="mt-2.5 flex items-baseline gap-1.5">
-            <span className="metric-num text-3xl font-bold text-[#151821]">
+            <span className="metric-num text-3xl font-bold text-[#F4F7F2]">
               {value}
             </span>
             {unit && (
-              <span className="text-xs font-semibold text-stone-400">{unit}</span>
+              <span className="text-xs font-medium text-[#69766E]">{unit}</span>
             )}
           </div>
         </div>
@@ -59,9 +59,9 @@ export default function SummaryCard({
       </div>
 
       <div className="space-y-2">
-        {hasProgress && <ProgressBar value={progressValue} max={progressMax} color={style.bar} height="h-1.5" />}
+        {hasProgress && <ProgressBar value={progressValue} max={progressMax} color={style.bar} height="h-2" />}
         <div className="flex items-center justify-between text-[11px]">
-          <span className="text-stone-500">
+          <span className="text-[#A1ADA5]">
             {remainingLabel || targetLabel || subtitle}
           </span>
           {pct !== null && (

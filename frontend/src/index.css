@@ -5,11 +5,20 @@
 @layer base {
   html,
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #f4f3ee;
-    color: #151821;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0B0F0E;
+    color: #F4F7F2;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   }
 
   ::-webkit-scrollbar {
@@ -17,49 +26,49 @@
     height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: transparent;
+    background: #0B0F0E;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(21, 24, 33, 0.18);
+    background: #29362F;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(21, 24, 33, 0.35);
+    background: #3a4c42;
   }
 }
 
 @layer components {
   .bento-card {
-    @apply rounded-2xl border border-[#e4e2da] bg-white shadow-[0_2px_10px_rgba(21,24,33,0.03)] transition-all duration-200;
+    @apply rounded-xl border border-[#29362F] bg-[#19231F] shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-colors duration-200;
   }
 
   .bento-card-interactive {
-    @apply bento-card hover:border-[#d2cfc3] hover:shadow-[0_6px_20px_rgba(21,24,33,0.06)];
+    @apply bento-card hover:border-[#3A4D43] hover:bg-[#1C2823];
   }
 
   .bento-subcard {
-    @apply rounded-xl border border-[#eceae2] bg-[#faf9f5];
+    @apply rounded-xl border border-[#29362F] bg-[#121A17] transition-colors duration-150;
   }
 
   .metric-num {
-    @apply font-mono tabular-nums tracking-tight;
+    @apply font-heading tabular-nums tracking-tight;
   }
 
   /* 16px on mobile prevents iOS Safari auto-zoom on focus */
   .input-field {
-    @apply w-full rounded-xl border border-[#dcd9cf] bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#151821] placeholder-stone-400 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20;
+    @apply w-full rounded-xl border border-[#29362F] bg-[#121A17] px-3.5 py-2.5 text-base sm:text-sm text-[#F4F7F2] placeholder-[#69766E] outline-none transition focus:border-[#B6F23A] focus:ring-2 focus:ring-[#B6F23A]/20;
   }
 
   .btn-primary {
-    @apply inline-flex min-h-[42px] sm:min-h-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-orange-500/25 transition hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-[42px] sm:min-h-0 items-center justify-center gap-2 rounded-xl bg-[#B6F23A] px-4 py-2.5 text-sm font-semibold text-[#0B0F0E] shadow-sm transition hover:bg-[#D9FF75] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-[42px] sm:min-h-0 items-center justify-center gap-2 rounded-xl border border-[#dcd9cf] bg-white px-4 py-2.5 text-sm font-semibold text-[#2d313d] transition hover:bg-[#f4f3ee] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-[42px] sm:min-h-0 items-center justify-center gap-2 rounded-xl border border-[#29362F] bg-[#121A17] px-4 py-2.5 text-sm font-semibold text-[#F4F7F2] transition hover:border-[#3D5046] hover:bg-[#19231F] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .pill-tab {
-    @apply rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150;
+    @apply rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-150;
   }
 
   .no-scrollbar::-webkit-scrollbar {

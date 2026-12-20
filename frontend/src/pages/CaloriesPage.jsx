@@ -56,10 +56,10 @@ export default function CaloriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-[#151821]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#F4F7F2]">
           Calories Tracking
         </h1>
-        <p className="text-sm text-stone-500">
+        <p className="text-sm text-[#A1ADA5]">
           Energy expenditure summed directly from your recorded activity entries.
         </p>
       </div>
@@ -69,75 +69,75 @@ export default function CaloriesPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="bento-card p-5">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1ADA5]">
               Daily Calories
             </p>
-            <Flame className="h-5 w-5 text-orange-500" />
+            <Flame className="h-5 w-5 text-[#B6F23A]" />
           </div>
-          <p className="metric-num mt-2 text-3xl font-bold text-[#151821]">
-            {dailyCalories.toLocaleString()} <span className="text-xs font-sans font-normal text-stone-400">kcal</span>
+          <p className="metric-num mt-2 text-3xl font-bold text-[#F4F7F2]">
+            {dailyCalories.toLocaleString()} <span className="text-xs font-sans font-normal text-[#69766E]">kcal</span>
           </p>
-          <p className="mt-1 text-xs text-stone-500">Recorded today ({todayStr})</p>
+          <p className="mt-1 text-xs text-[#69766E]">Recorded today ({todayStr})</p>
         </div>
 
         <div className="bento-card p-5">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1ADA5]">
               Weekly Calories
             </p>
-            <TrendingUp className="h-5 w-5 text-teal-600" />
+            <TrendingUp className="h-5 w-5 text-[#78D64B]" />
           </div>
-          <p className="metric-num mt-2 text-3xl font-bold text-[#151821]">
-            {weeklyCalories.toLocaleString()} <span className="text-xs font-sans font-normal text-stone-400">kcal</span>
+          <p className="metric-num mt-2 text-3xl font-bold text-[#F4F7F2]">
+            {weeklyCalories.toLocaleString()} <span className="text-xs font-sans font-normal text-[#69766E]">kcal</span>
           </p>
-          <p className="mt-1 text-xs text-stone-500">Monday – Sunday total</p>
+          <p className="mt-1 text-xs text-[#69766E]">Monday – Sunday total</p>
         </div>
 
         <div className="bento-card p-5">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1ADA5]">
               Monthly Calories
             </p>
-            <Calendar className="h-5 w-5 text-indigo-600" />
+            <Calendar className="h-5 w-5 text-[#38C982]" />
           </div>
-          <p className="metric-num mt-2 text-3xl font-bold text-[#151821]">
-            {monthlyCalories.toLocaleString()} <span className="text-xs font-sans font-normal text-stone-400">kcal</span>
+          <p className="metric-num mt-2 text-3xl font-bold text-[#F4F7F2]">
+            {monthlyCalories.toLocaleString()} <span className="text-xs font-sans font-normal text-[#69766E]">kcal</span>
           </p>
-          <p className="mt-1 text-xs text-stone-500">Month ({currentMonthPrefix})</p>
+          <p className="mt-1 text-xs text-[#69766E]">Month ({currentMonthPrefix})</p>
         </div>
 
         <div className="bento-card p-5">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#A1ADA5]">
               Daily Goal
             </p>
-            <Target className="h-5 w-5 text-orange-500" />
+            <Target className="h-5 w-5 text-[#B6F23A]" />
           </div>
-          <p className="metric-num mt-2 text-3xl font-bold text-[#151821]">
-            {calorieGoal.toLocaleString()} <span className="text-xs font-sans font-normal text-stone-400">kcal</span>
+          <p className="metric-num mt-2 text-3xl font-bold text-[#F4F7F2]">
+            {calorieGoal.toLocaleString()} <span className="text-xs font-sans font-normal text-[#69766E]">kcal</span>
           </p>
-          <p className="metric-num mt-1 text-xs text-orange-600 font-bold">{dailyPct}% achieved today</p>
+          <p className="metric-num mt-1 text-xs text-[#B6F23A] font-bold">{dailyPct}% achieved today</p>
         </div>
       </div>
 
       <div className="bento-card p-5 space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-base font-bold text-[#151821]">Daily Calorie Goal Progress</h2>
-            <p className="text-xs text-stone-500">
+            <h2 className="text-base font-bold text-[#F4F7F2]">Daily Calorie Goal Progress</h2>
+            <p className="text-xs text-[#A1ADA5]">
               {dailyCalories.toLocaleString()} kcal burned of {calorieGoal.toLocaleString()} kcal goal
             </p>
           </div>
-          <span className="metric-num text-sm font-bold text-orange-600">{dailyPct}%</span>
+          <span className="metric-num text-sm font-bold text-[#B6F23A]">{dailyPct}%</span>
         </div>
-        <ProgressBar value={dailyCalories} max={calorieGoal} color="coral" height="h-3" />
+        <ProgressBar value={dailyCalories} max={calorieGoal} color="neon" height="h-3" />
       </div>
 
       <div className="bento-card p-5">
-        <h2 className="text-base font-bold text-[#151821]">
+        <h2 className="text-base font-bold text-[#F4F7F2]">
           Weekly Calories Burned {isShowingDemo ? '(Sample Preview)' : ''}
         </h2>
-        <p className="text-xs text-stone-500">
+        <p className="text-xs text-[#A1ADA5]">
           Daily sum of calories burned across all saved records
         </p>
 
@@ -146,28 +146,28 @@ export default function CaloriesPage() {
             <AreaChart data={weeklyData} margin={{ top: 10, right: 8, left: -12, bottom: 0 }}>
               <defs>
                 <linearGradient id="calGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f97316" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="#f97316" stopOpacity={0.02} />
+                  <stop offset="5%" stopColor="#B6F23A" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="#B6F23A" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e7e5dc" vertical={false} />
-              <XAxis dataKey="day" tick={{ fill: '#6b7280', fontSize: 12 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: '#6b7280', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#29362F" vertical={false} />
+              <XAxis dataKey="day" tick={{ fill: '#A1ADA5', fontSize: 12 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: '#A1ADA5', fontSize: 11 }} axisLine={false} tickLine={false} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#ffffff',
-                  border: '1px solid #e4e2da',
+                  backgroundColor: '#121A17',
+                  border: '1px solid #29362F',
                   borderRadius: '12px',
-                  color: '#151821',
+                  color: '#F4F7F2',
                   fontSize: '12px',
                 }}
                 formatter={(val) => [`${Number(val).toLocaleString()} kcal`, 'Calories']}
               />
-              <ReferenceLine y={calorieGoal} stroke="#f97316" strokeDasharray="4 4" strokeOpacity={0.6} />
+              <ReferenceLine y={calorieGoal} stroke="#D9FF75" strokeDasharray="4 4" strokeOpacity={0.5} />
               <Area
                 type="monotone"
                 dataKey="calories"
-                stroke="#f97316"
+                stroke="#B6F23A"
                 strokeWidth={2.5}
                 fill="url(#calGrad)"
               />

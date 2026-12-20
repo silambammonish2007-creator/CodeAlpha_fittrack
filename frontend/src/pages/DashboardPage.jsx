@@ -123,35 +123,35 @@ export default function DashboardPage() {
     <div className="space-y-6">
       {/* Top Bento Hero + Daily Goal Triad */}
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <div className="bento-card relative overflow-hidden p-6 lg:col-span-2 flex flex-col justify-between gap-6 bg-gradient-to-br from-white via-white to-orange-50/60">
+        <div className="bento-card p-6 lg:col-span-2 flex flex-col justify-between gap-6">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full border border-orange-200 bg-orange-50 px-3 py-0.5 text-[11px] font-bold text-orange-700">
+              <span className="inline-flex items-center rounded-full border border-[#B6F23A]/30 bg-[#B6F23A]/10 px-3 py-0.5 text-[11px] font-semibold text-[#B6F23A]">
                 {formatReadableDate()}
               </span>
               {!isShowingDemo && activities.length === 0 && (
                 <button
                   type="button"
                   onClick={enableDemoPreview}
-                  className="rounded-full border border-[#dcd9cf] bg-[#faf9f5] px-3 py-0.5 text-[11px] font-semibold text-stone-600 hover:bg-[#f0eee6]"
+                  className="rounded-full border border-[#29362F] bg-[#121A17] px-3 py-0.5 text-[11px] font-semibold text-[#A1ADA5] hover:border-[#3A4D43] hover:text-[#F4F7F2]"
                 >
                   Preview Sample Data
                 </button>
               )}
             </div>
 
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#151821] sm:text-3xl">
+            <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#F4F7F2] sm:text-3xl">
               {getGreeting()}, {user?.fullName || 'Athlete'}
             </h1>
-            <p className="mt-2 flex items-start gap-2 text-sm text-stone-600">
-              <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
+            <p className="mt-2 flex items-start gap-2 text-sm text-[#A1ADA5]">
+              <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#B6F23A]" />
               <span>{motivation}</span>
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-[#eceae2] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-t border-[#29362F] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="w-full text-[11px] font-bold uppercase tracking-wider text-stone-400 sm:w-auto sm:mr-1">
+              <span className="w-full text-[11px] font-semibold uppercase tracking-wider text-[#69766E] sm:w-auto sm:mr-1">
                 Quick Log:
               </span>
               <button
@@ -160,7 +160,7 @@ export default function DashboardPage() {
                 onClick={() => handleQuickAddSteps(1000)}
                 className="btn-secondary flex-1 sm:flex-initial py-2 px-3 text-xs"
               >
-                <Plus className="h-3.5 w-3.5 text-teal-600" />
+                <Plus className="h-3.5 w-3.5 text-[#B6F23A]" />
                 1,000 Steps
               </button>
               <button
@@ -169,7 +169,7 @@ export default function DashboardPage() {
                 onClick={() => handleQuickAddSteps(2500)}
                 className="btn-secondary flex-1 sm:flex-initial py-2 px-3 text-xs"
               >
-                <Plus className="h-3.5 w-3.5 text-teal-600" />
+                <Plus className="h-3.5 w-3.5 text-[#B6F23A]" />
                 2,500 Steps
               </button>
             </div>
@@ -185,10 +185,10 @@ export default function DashboardPage() {
         <div className="bento-card p-5 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-bold text-[#151821]">Today&apos;s Readiness</h2>
-              <p className="text-[11px] text-stone-500">Daily goal completion triad</p>
+              <h2 className="text-sm font-bold text-[#F4F7F2]">Today&apos;s Readiness</h2>
+              <p className="text-[11px] text-[#A1ADA5]">Daily goal completion triad</p>
             </div>
-            <span className="metric-num rounded-lg bg-teal-50 border border-teal-200 px-2.5 py-1 text-xs font-bold text-teal-700">
+            <span className="metric-num rounded-lg bg-[#B6F23A]/12 border border-[#B6F23A]/30 px-2.5 py-1 text-xs font-bold text-[#B6F23A]">
               {overallDailyScore}% Score
             </span>
           </div>
@@ -199,7 +199,7 @@ export default function DashboardPage() {
               max={stepGoal}
               size={84}
               strokeWidth={8}
-              color="#0d9488"
+              color="#B6F23A"
               label="Steps"
             />
             <CircularProgress
@@ -207,7 +207,7 @@ export default function DashboardPage() {
               max={calorieGoal}
               size={84}
               strokeWidth={8}
-              color="#f97316"
+              color="#78D64B"
               label="Kcal"
             />
             <CircularProgress
@@ -215,14 +215,14 @@ export default function DashboardPage() {
               max={workoutGoal}
               size={84}
               strokeWidth={8}
-              color="#4f46e5"
+              color="#38C982"
               label="Min"
             />
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-stone-500 border-t border-[#eceae2] pt-3">
+          <div className="flex items-center justify-between text-[11px] text-[#A1ADA5] border-t border-[#29362F] pt-3">
             <span>Weekly total: {weeklyTotals.steps.toLocaleString()} steps</span>
-            <Link to="/analytics" className="font-bold text-orange-600 hover:text-orange-500">
+            <Link to="/analytics" className="font-semibold text-[#B6F23A] hover:text-[#D9FF75]">
               Analytics →
             </Link>
           </div>
@@ -232,7 +232,7 @@ export default function DashboardPage() {
       <DemoBanner />
 
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="rounded-xl border border-[#F05252]/40 bg-[#F05252]/12 p-4 text-sm text-[#F05252]">
           {error}
         </div>
       )}
@@ -250,7 +250,7 @@ export default function DashboardPage() {
               ? `Goal of ${stepGoal.toLocaleString()} reached`
               : `${remainingSteps.toLocaleString()} left of ${stepGoal.toLocaleString()}`
           }
-          accent="teal"
+          accent="neon"
           icon={Footprints}
         />
         <SummaryCard
@@ -264,7 +264,7 @@ export default function DashboardPage() {
               ? `Goal of ${calorieGoal.toLocaleString()} kcal reached`
               : `${remainingCalories.toLocaleString()} left of ${calorieGoal} kcal`
           }
-          accent="coral"
+          accent="secondary"
           icon={Flame}
         />
         <SummaryCard
@@ -278,7 +278,7 @@ export default function DashboardPage() {
               ? `Goal of ${workoutGoal} min reached`
               : `${remainingDuration} min left of ${workoutGoal} min`
           }
-          accent="indigo"
+          accent="success"
           icon={Clock}
         />
         <SummaryCard
@@ -290,7 +290,7 @@ export default function DashboardPage() {
               ? `${weeklyTotals.workouts} completed this week`
               : 'Log a workout to start today'
           }
-          accent="teal"
+          accent="neon"
           icon={Dumbbell}
         />
       </section>
@@ -306,55 +306,55 @@ export default function DashboardPage() {
 
         <div className="bento-card p-5 flex flex-col justify-between gap-5">
           <div>
-            <h2 className="text-base font-bold text-[#151821]">Activity Progress</h2>
-            <p className="text-xs text-stone-500">Daily progress & weekly comparison</p>
+            <h2 className="text-base font-bold text-[#F4F7F2]">Activity Progress</h2>
+            <p className="text-xs text-[#A1ADA5]">Daily progress & weekly comparison</p>
           </div>
 
           <div className="space-y-3.5">
             <div className="bento-subcard p-3.5 space-y-2">
               <div className="flex justify-between text-xs">
-                <span className="font-semibold text-[#151821]">Daily Steps</span>
-                <span className="metric-num text-teal-700 font-bold">
+                <span className="font-semibold text-[#F4F7F2]">Daily Steps</span>
+                <span className="metric-num text-[#B6F23A] font-bold">
                   {todaySummary.steps.toLocaleString()} / {stepGoal.toLocaleString()}
                 </span>
               </div>
-              <ProgressBar value={todaySummary.steps} max={stepGoal} color="teal" />
+              <ProgressBar value={todaySummary.steps} max={stepGoal} color="neon" />
             </div>
 
             <div className="bento-subcard p-3.5 space-y-2">
               <div className="flex justify-between text-xs">
-                <span className="font-semibold text-[#151821]">Daily Calories</span>
-                <span className="metric-num text-orange-600 font-bold">
+                <span className="font-semibold text-[#F4F7F2]">Daily Calories</span>
+                <span className="metric-num text-[#78D64B] font-bold">
                   {todaySummary.calories.toLocaleString()} / {calorieGoal.toLocaleString()} kcal
                 </span>
               </div>
-              <ProgressBar value={todaySummary.calories} max={calorieGoal} color="coral" />
+              <ProgressBar value={todaySummary.calories} max={calorieGoal} color="secondary" />
             </div>
 
             <div className="bento-subcard p-3.5 space-y-2">
               <div className="flex justify-between text-xs">
-                <span className="font-semibold text-[#151821]">Workout Time</span>
-                <span className="metric-num text-indigo-700 font-bold">
+                <span className="font-semibold text-[#F4F7F2]">Workout Time</span>
+                <span className="metric-num text-[#38C982] font-bold">
                   {todaySummary.duration} / {workoutGoal} min
                 </span>
               </div>
-              <ProgressBar value={todaySummary.duration} max={workoutGoal} color="indigo" />
+              <ProgressBar value={todaySummary.duration} max={workoutGoal} color="success" />
             </div>
 
             <div className="bento-subcard p-3.5 space-y-2">
               <div className="flex justify-between text-xs">
-                <span className="font-semibold text-[#151821]">Weekly Steps Target</span>
-                <span className="metric-num text-stone-700 font-semibold">
+                <span className="font-semibold text-[#F4F7F2]">Weekly Steps Target</span>
+                <span className="metric-num text-[#D9FF75] font-semibold">
                   {weeklyTotals.steps.toLocaleString()} / {(stepGoal * 7).toLocaleString()}
                 </span>
               </div>
-              <ProgressBar value={weeklyTotals.steps} max={stepGoal * 7} color="teal" />
+              <ProgressBar value={weeklyTotals.steps} max={stepGoal * 7} color="highlight" />
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs text-stone-500">
-            <span>Weekly Calories: <strong className="metric-num text-[#151821]">{weeklyTotals.calories.toLocaleString()} kcal</strong></span>
-            <span>Duration: <strong className="metric-num text-[#151821]">{weeklyTotals.duration} min</strong></span>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A1ADA5]">
+            <span>Weekly Calories: <strong className="metric-num text-[#F4F7F2]">{weeklyTotals.calories.toLocaleString()} kcal</strong></span>
+            <span>Duration: <strong className="metric-num text-[#F4F7F2]">{weeklyTotals.duration} min</strong></span>
           </div>
         </div>
       </section>
@@ -363,26 +363,26 @@ export default function DashboardPage() {
       <section className="bento-card p-5">
         <div className="flex items-center justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-base font-bold text-[#151821]">Recent Activities</h2>
-            <p className="text-xs text-stone-500">
+            <h2 className="text-base font-bold text-[#F4F7F2]">Recent Activities</h2>
+            <p className="text-xs text-[#A1ADA5]">
               Latest 5 sessions {isShowingDemo ? '(Sample Preview)' : ''}
             </p>
           </div>
           <Link
             to="/activities"
-            className="inline-flex items-center gap-1 rounded-xl border border-[#dcd9cf] bg-white px-3 py-1.5 text-xs font-semibold text-[#151821] transition hover:bg-[#f4f3ee]"
+            className="inline-flex items-center gap-1 rounded-xl border border-[#29362F] bg-[#121A17] px-3 py-1.5 text-xs font-semibold text-[#F4F7F2] transition hover:border-[#3A4D43]"
           >
             View All Activities
-            <ArrowUpRight className="h-3.5 w-3.5 text-orange-500" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#B6F23A]" />
           </Link>
         </div>
 
         {loading ? (
-          <div className="py-10 text-center text-sm text-stone-500">Loading activities...</div>
+          <div className="py-10 text-center text-sm text-[#A1ADA5]">Loading activities...</div>
         ) : recentActivities.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#d6d3c8] p-8 text-center">
-            <p className="text-sm font-semibold text-[#151821]">No activities recorded yet</p>
-            <p className="mt-1 text-xs text-stone-500">
+          <div className="rounded-xl border border-dashed border-[#29362F] bg-[#121A17] p-8 text-center">
+            <p className="text-sm font-semibold text-[#F4F7F2]">No activities recorded yet</p>
+            <p className="mt-1 text-xs text-[#A1ADA5]">
               Record a workout or log your steps to start building your timeline.
             </p>
             <Link to="/add-activity" className="btn-primary mt-4 text-xs">
@@ -398,7 +398,7 @@ export default function DashboardPage() {
               return (
                 <div
                   key={item.activityId}
-                  className="bento-subcard flex flex-col gap-3 p-3.5 transition hover:border-[#d2cfc3] sm:flex-row sm:items-center sm:justify-between"
+                  className="bento-subcard flex flex-col gap-3 p-3.5 hover:border-[#3A4D43] sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div
@@ -408,7 +408,7 @@ export default function DashboardPage() {
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="truncate text-sm font-bold text-[#151821]">
+                        <p className="truncate text-sm font-bold text-[#F4F7F2]">
                           {item.activityName}
                         </p>
                         <span
@@ -417,21 +417,21 @@ export default function DashboardPage() {
                           {item.category}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs text-stone-500">
+                      <p className="mt-0.5 text-xs text-[#69766E]">
                         {item.activityDate} at {item.startTime}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
-                    <span className="metric-num rounded-lg bg-indigo-50 border border-indigo-200/70 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                    <span className="metric-num rounded-lg bg-[#19231F] border border-[#29362F] px-2.5 py-1 text-xs font-semibold text-[#38C982]">
                       {item.duration} min
                     </span>
-                    <span className="metric-num rounded-lg bg-orange-50 border border-orange-200/70 px-2.5 py-1 text-xs font-semibold text-orange-700">
+                    <span className="metric-num rounded-lg bg-[#19231F] border border-[#29362F] px-2.5 py-1 text-xs font-semibold text-[#78D64B]">
                       {Number(item.caloriesBurned || 0).toLocaleString()} kcal
                     </span>
                     {Number(item.steps || 0) > 0 && (
-                      <span className="metric-num rounded-lg bg-teal-50 border border-teal-200/70 px-2.5 py-1 text-xs font-semibold text-teal-700">
+                      <span className="metric-num rounded-lg bg-[#19231F] border border-[#29362F] px-2.5 py-1 text-xs font-semibold text-[#B6F23A]">
                         {Number(item.steps).toLocaleString()} steps
                       </span>
                     )}

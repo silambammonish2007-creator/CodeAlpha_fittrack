@@ -78,24 +78,24 @@ export default function DashboardLayout() {
   const pageTitle = PAGE_TITLES[location.pathname] || 'FitTrack Studio';
 
   const SidebarContent = ({ onItemClick }) => (
-    <div className="flex h-full flex-col justify-between bg-[#151821] text-zinc-100">
+    <div className="flex h-full flex-col justify-between bg-[#121A17] text-[#F4F7F2]">
       <div className="overflow-y-auto">
         {/* Brand */}
-        <div className="flex items-center justify-between px-4 py-5">
+        <div className="flex items-center justify-between px-4 py-5 border-b border-[#29362F]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-md shadow-orange-500/25">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B6F23A] text-[#0B0F0E]">
               <Activity className="h-5 w-5 stroke-[2.5]" />
             </div>
             <div>
-              <p className="text-sm font-extrabold tracking-tight text-white">FitTrack</p>
-              <p className="text-[11px] font-medium text-orange-400">Athletic Studio</p>
+              <p className="font-heading text-sm font-bold tracking-tight text-[#F4F7F2]">FitTrack</p>
+              <p className="text-[11px] font-medium text-[#78D64B]">Neon Pulse</p>
             </div>
           </div>
           {onItemClick && (
             <button
               type="button"
               onClick={onItemClick}
-              className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/[0.08] lg:hidden"
+              className="rounded-lg p-1.5 text-[#A1ADA5] hover:bg-[#19231F] hover:text-[#F4F7F2] lg:hidden"
               aria-label="Close navigation"
             >
               <X className="h-5 w-5" />
@@ -104,13 +104,13 @@ export default function DashboardLayout() {
         </div>
 
         {/* Grouped Navigation */}
-        <nav className="mt-1 space-y-5 px-3 pb-4">
+        <nav className="mt-4 space-y-5 px-3 pb-4">
           {NAV_GROUPS.map((group) => (
             <div key={group.title}>
-              <p className="mb-1.5 px-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+              <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-widest text-[#69766E]">
                 {group.title}
               </p>
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {group.items.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -119,21 +119,21 @@ export default function DashboardLayout() {
                       to={item.to}
                       onClick={onItemClick}
                       className={({ isActive }) =>
-                        `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all ${
+                        `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors ${
                           isActive
-                            ? 'bg-orange-500/15 text-orange-300 font-semibold'
-                            : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
+                            ? 'bg-[#B6F23A]/15 text-[#B6F23A] font-semibold'
+                            : 'text-[#A1ADA5] hover:bg-[#19231F] hover:text-[#F4F7F2]'
                         }`
                       }
                     >
                       {({ isActive }) => (
                         <>
                           {isActive && (
-                            <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-orange-500" />
+                            <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-[#B6F23A]" />
                           )}
                           <Icon
                             className={`h-4 w-4 shrink-0 transition-transform group-hover:scale-105 ${
-                              isActive ? 'text-orange-400' : ''
+                              isActive ? 'text-[#B6F23A]' : 'text-[#A1ADA5] group-hover:text-[#F4F7F2]'
                             }`}
                           />
                           <span>{item.label}</span>
@@ -149,22 +149,22 @@ export default function DashboardLayout() {
       </div>
 
       {/* Footer user & logout */}
-      <div className="border-t border-white/[0.08] p-3 space-y-2">
-        <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.04] p-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500/25 to-indigo-500/25 text-xs font-bold text-teal-300 border border-teal-400/25">
+      <div className="border-t border-[#29362F] p-3 space-y-2">
+        <div className="flex items-center gap-2.5 rounded-xl border border-[#29362F] bg-[#19231F] p-2.5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#B6F23A]/15 text-xs font-bold text-[#B6F23A] border border-[#B6F23A]/30">
             {getInitials(user?.fullName)}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold text-white">
+            <p className="truncate text-xs font-semibold text-[#F4F7F2]">
               {user?.fullName || 'Athlete'}
             </p>
             <div className="mt-0.5 flex items-center gap-1.5">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  isFirebaseConfigured ? 'bg-teal-400' : 'bg-orange-400'
+                  isFirebaseConfigured ? 'bg-[#38C982]' : 'bg-[#78D64B]'
                 }`}
               />
-              <span className="truncate text-[10px] text-zinc-400">
+              <span className="truncate text-[10px] text-[#A1ADA5]">
                 {isFirebaseConfigured ? 'Cloud Synced' : 'Local Mode'}
               </span>
             </div>
@@ -174,7 +174,7 @@ export default function DashboardLayout() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-rose-400 transition hover:bg-rose-500/15"
+          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[#F05252] transition hover:bg-[#F05252]/12"
         >
           <LogOut className="h-4 w-4 shrink-0" />
           <span>Logout</span>
@@ -184,9 +184,9 @@ export default function DashboardLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-[#f4f3ee] text-[#151821]">
+    <div className="min-h-screen bg-[#0B0F0E] text-[#F4F7F2]">
       {/* Desktop Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-[#232734] bg-[#151821] lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-[#29362F] bg-[#121A17] lg:block">
         <SidebarContent />
       </aside>
 
@@ -194,10 +194,10 @@ export default function DashboardLayout() {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="fixed inset-y-0 left-0 w-72 border-r border-[#232734] bg-[#151821]">
+          <aside className="fixed inset-y-0 left-0 w-72 border-r border-[#29362F] bg-[#121A17]">
             <SidebarContent onItemClick={() => setMobileOpen(false)} />
           </aside>
         </div>
@@ -205,18 +205,18 @@ export default function DashboardLayout() {
 
       {/* Main Workspace */}
       <div className="lg:pl-60">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[#e4e2da] bg-[#f4f3ee]/90 px-4 py-3 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-[#29362F] bg-[#0B0F0E]/95 px-4 py-3 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-xl border border-[#dcd9cf] bg-white p-2 text-[#151821] hover:bg-stone-100 lg:hidden"
+              className="rounded-xl border border-[#29362F] bg-[#19231F] p-2 text-[#F4F7F2] hover:border-[#3A4D43] lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-4 w-4" />
             </button>
             <div className="min-w-0">
-              <p className="truncate text-sm font-extrabold tracking-tight text-[#151821]">
+              <p className="font-heading truncate text-sm font-bold tracking-tight text-[#F4F7F2]">
                 {pageTitle}
               </p>
             </div>
@@ -236,7 +236,7 @@ export default function DashboardLayout() {
       </div>
 
       {/* Mobile Bottom Quick Dock */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#e4e2da] bg-white/95 px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#29362F] bg-[#121A17]/95 px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
         {[
           { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
           { to: '/steps', label: 'Steps', icon: Footprints },
@@ -250,12 +250,12 @@ export default function DashboardLayout() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[10px] font-semibold transition ${
+                `flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[10px] font-semibold transition-colors ${
                   item.highlight
-                    ? 'text-orange-600'
+                    ? 'text-[#B6F23A]'
                     : isActive
-                    ? 'text-[#151821]'
-                    : 'text-stone-400'
+                    ? 'text-[#F4F7F2]'
+                    : 'text-[#69766E]'
                 }`
               }
             >
